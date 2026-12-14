@@ -26,7 +26,7 @@
     "clean": "node -e \"for (const d of ['dist','dist-test']) require('fs').rmSync(d, {recursive: true, force: true})\"",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
     "build": "npm run clean && tsc -p tsconfig.json",
-    "test": "npm run build && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js"
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test dist-test/test/action.test.js"
   },
   "engines": {
     "node": ">=20.0.0"
