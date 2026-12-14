@@ -1,0 +1,19 @@
+name: Bug Report
+description: Report an issue in gltf-budget-action
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: env
+    attributes:
+      label: Version & Environment
+      placeholder: e.g. v0.1.0 on Windows 11 / Ubuntu 24.04 / macOS
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Share the command run, expected output, and actual output.
+    validations:
+      required: true

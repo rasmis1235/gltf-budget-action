@@ -1,0 +1,12 @@
+name: Feature Request
+description: Suggest a new capability or option for gltf-budget-action
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Proposal
+      description: Describe the workflow improvement and example CLI/API usage.
+    validations:
+      required: true
