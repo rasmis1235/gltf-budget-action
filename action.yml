@@ -1,0 +1,63 @@
+name: glTF Budget Action
+description: Check .glb/.gltf 3D assets against triangle, draw-call, material, texture, and GPU memory budgets on pull requests.
+author: Rasmi Ranjan Sahoo
+branding:
+  icon: box
+  color: green
+
+inputs:
+  paths:
+    description: Space-separated list of .glb/.gltf files or directories to scan.
+    required: false
+    default: "."
+  preset:
+    description: Built-in preset (web-mobile, web-desktop, mobile-game, vr-standalone, pc-console, roblox).
+    required: false
+    default: "web-mobile"
+  config:
+    description: Path to gltf-budget.config.json file (optional).
+    required: false
+    default: ""
+  fail-on-error:
+    description: Fail the action when any asset exceeds its budget (true/false).
+    required: false
+    default: "true"
+  comment-pr:
+    description: Post or update a sticky PR comment when running on pull_request (true/false).
+    required: false
+    default: "true"
+  github-token:
+    description: GitHub token used to post PR comments (defaults to github.token).
+    required: false
+    default: ${{ github.token }}
+  gltf-budget-version:
+    description: Version of gltf-budget CLI to run via npx.
+    required: false
+    default: "0.1.1"
+
+outputs:
+  passed:
+    description: "Whether all checked assets passed budget checks ('true' or 'false')."
+    value: ${{ steps.run.outputs.passed }}
+  checked-count:
+    description: "Number of glTF/GLB assets checked."
+    value: ${{ steps.run.outputs.checked-count }}
+  failed-count:
+    description: "Number of assets that exceeded budget."
+    value: ${{ steps.run.outputs.failed-count }}
+
+runs:
+  using: composite
+  steps:
+    - name: Run gltf-budget check
+      id: run
+      shell: bash
+      env:
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_PRESET: ${{ inputs.preset }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_FAIL_ON_ERROR: ${{ inputs.fail-on-error }}
+        INPUT_COMMENT_PR: ${{ inputs.comment-pr }}
+        INPUT_GITHUB_TOKEN: ${{ inputs.github-token }}
+        INPUT_GLTF_BUDGET_VERSION: ${{ inputs.gltf-budget-version }}
+      run: node "${{ github.action_path }}/dist/action.js"

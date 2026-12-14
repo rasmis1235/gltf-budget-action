@@ -1,0 +1,38 @@
+{
+  "name": "gltf-budget-action",
+  "version": "0.1.0",
+  "description": "GitHub Action to check .glb/.gltf 3D assets against gltf-budget performance budgets and comment budget tables on PRs.",
+  "keywords": [
+    "gltf",
+    "glb",
+    "3d",
+    "github-action",
+    "performance-budget",
+    "gltf-budget",
+    "ci"
+  ],
+  "homepage": "https://github.com/rasmis1235/gltf-budget-action#readme",
+  "bugs": {
+    "url": "https://github.com/rasmis1235/gltf-budget-action/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rasmis1235/gltf-budget-action.git"
+  },
+  "license": "MIT",
+  "author": "Rasmi Ranjan Sahoo",
+  "type": "module",
+  "scripts": {
+    "clean": "node -e \"for (const d of ['dist','dist-test']) require('fs').rmSync(d, {recursive: true, force: true})\"",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
